@@ -1,6 +1,13 @@
 # DMZCA Perf Fix
 
-A lightweight **client + server** Mixin/ASM performance companion mod (`modId: dmzcapf`) for **DMZCA (Dragon Mine Z + MCA Unified `0.5.x`)**, **DragonMineZ (`2.x`)**, and **DMZ Ultra (`0.5+` / `0.6+`)** on **Minecraft Forge 1.20.1**.
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/dmzca-perf-fix)
+[![Minecraft 1.20.1](https://img.shields.io/badge/Minecraft-1.20.1-62B47A?style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/dmzca-perf-fix)
+[![Forge 47+](https://img.shields.io/badge/Loader-Forge%2047%2B-1E3A5F?style=for-the-badge)](https://files.minecraftforge.net/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+
+> **Official Download (CurseForge):** https://www.curseforge.com/minecraft/mc-mods/dmzca-perf-fix
+
+A lightweight **client + server** Mixin/ASM performance companion mod (`modId: dmzcapf`) for **DMZCA (Dragon Mine Z + MCA Unified `0.5.x`)**, **DragonMineZ (`2.x`)**, and **DMZ Ultra (`0.5+` / `0.6+` / `0.7.0+`)** on **Minecraft Forge 1.20.1**.
 
 Eliminates severe village **TPS and FPS lag**, camera-pan stutters, and GC spikes without altering gameplay mechanics.
 
@@ -49,12 +56,27 @@ Tested on **Minecraft 1.20.1 Forge** inside populated **MCA + DMZCA villages** (
 
 ## What This Mod Fixes
 
-1. **Eliminates Eager `StatsData` / `CustomHair` Allocations (`v1.1.0`):** Rewrites all 13 eager `.orElse(new StatsData(player))` sites across 6 DragonMineZ client render classes (`DMZRacePartsLayer`, `DMZRenderHand`, `DMZPlayerRenderer`, `DMZSkinLayer`, `DMZThirdPartyLayerForwarder`, `DMZCustomArmorLayer`) to zero-allocation lazy lookups.
-2. **Lock-Free Reflection Caching (`v1.0.0` + `v1.1.0`):** Rewrites 1,174+ uncached reflection calls and replaces 57 hot reflection helpers across 144 DMZCA classes with a `ClassValue`-backed cache and stackless negative results.
-3. **Automatic Mojmap → Forge 1.20.1 SRG Fallback (`v1.1.0`):** Resolves Mojang-mapped reflection lookups (e.g., `CompoundTag.getCompound` → `m_128469_`, `putInt` → `m_128405_`, `put` → `m_128365_`, `width`/`height`), eliminating `KiControlBridge` `NoSuchMethodException` spam.
-4. **Smart Villager 3D Hair Distance LOD (`v1.1.0`):** Exclusively optimizes `NativeMcaPuppet` villagers (players and UI portraits stay 100% untouched). Optional JVM flags: `-Ddmzca.hairLodDistanceBlocks=28`, `-Ddmzca.hairPixelDetailBlocks=8`, `-Ddmzca.hairPhysicsBlocks=12`.
-5. **Per-Entity Lock-Free Cache for DMZ Ultra `FormPartsLayer` (`v1.1.0`):** Replaces the 1-slot static cache thrashing with an immutable `AtomicReferenceArray` per-entity cache.
+1. **Eliminates Eager `StatsData` / `CustomHair` Allocations (`v1.1.0`):** Rewrites all 13 eager `.orElse(new StatsData(player))` sites across 6 DragonMineZ client render classes (`DMZRacePartsLayer` ×6, `DMZRenderHand` ×3, `DMZPlayerRenderer`, `DMZSkinLayer`, `DMZThirdPartyLayerForwarder`, `DMZCustomArmorLayer`) to zero-allocation lazy lookups.
+2. **Lock-Free Reflection Caching (`v1.0.0` + `v1.1.0`):** Rewrites 1,174+ uncached reflection calls and replaces 57 hot reflection helpers across 144 DMZCA classes with a lock-free `ClassValue`-backed cache (`73.3×` faster in microbenchmarks) and stackless negative results.
+3. **Automatic Mojmap → Forge 1.20.1 SRG Fallback (`v1.1.0`):** Automatically resolves Mojang-mapped reflection lookups (e.g., `CompoundTag.getCompound` → `m_128469_`, `putInt` → `m_128405_`, `put` → `m_128365_`, `width`/`height` → `f_96543_`/`f_96544_`), eliminating `KiControlBridge` `NoSuchMethodException` log spam.
+4. **Smart Villager 3D Hair Distance LOD (`v1.1.0`):** Applies distance LOD **exclusively to DMZCA villager puppets (`NativeMcaPuppet`)**, keeping real players and UI portraits 100% untouched:
+   - `0–8` blocks: full sub-pixel voxel hair detail (`pixelFace` → `emitCell`) + `1` physics substep up to `12` blocks.
+   - `8–28` blocks: full 3D hair blocks without heavy per-cell sub-pixel CPU subdivision.
+   - `> 28` blocks (world render only): skips 3D voxel hair mesh emission on distant villagers.
+5. **Per-Entity Lock-Free Cache for DMZ Ultra `FormPartsLayer` (`v1.1.0`):** Replaces the 1-slot static `lookOf` cache thrashing with an immutable `AtomicReferenceArray` per-entity cache.
 6. **Server-Side `GenomeBridge.onTick` Archive Throttle (`v1.1.0`):** Redirects per-tick `GeneticLineageArchive.captureNow` to DMZCA's staggered 128-tick `capture`.
+
+---
+
+## Optional JVM Tuning Flags
+
+| JVM Flag | Default | Description |
+|---|---:|---|
+| `-Ddmzca.hairLodDistanceBlocks` | `28` | Max distance (blocks) to render 3D voxel hair on `NativeMcaPuppet` villagers |
+| `-Ddmzca.hairPixelDetailBlocks` | `8` | Max distance (blocks) for sub-pixel voxel hair subdivision on villagers |
+| `-Ddmzca.hairPhysicsBlocks` | `12` | Max distance (blocks) for villager hair physics updates (`1` substep) |
+
+See [CHANGELOG_v1.1.0.md](CHANGELOG_v1.1.0.md) for the complete version release notes.
 
 ---
 
@@ -65,7 +87,10 @@ Tested on **Minecraft 1.20.1 Forge** inside populated **MCA + DMZCA villages** (
   - **DMZCA (`dmzmcaunified`)** `0.5.x`
   - **DragonMineZ (`dragonminez`)** `2.x`
   - **DMZ Ultra (`dmzultra`)** `0.5+` / `0.6+` / `0.7.0+`
-- Safe to add or remove at any time; does not add blocks, items, entities, or world data.
+- **Side:** Client + Server (required on Client for FPS/render optimizations and on Server/Singleplayer for TPS/reflection optimizations). Safe to add or remove at any time; adds no blocks, items, entities, or world data.
+- **Note:** This is an unofficial community performance patch. If the upstream mod authors integrate these optimizations natively, this mod can be safely removed.
+
+---
 
 ## Building from Source
 
@@ -78,7 +103,18 @@ set MODS_DIR=path/to/mods_folder
 python build.py
 ```
 
-The compiled JAR is output to `build/libs/dmzca_perf_fix-1.1.0.jar`, followed by full ASM `CheckClassAdapter` bytecode verification, 100+ unit assertions, and a reflection microbenchmark (`DmzcaPerfFixTests`).
+Outputs `build/libs/dmzca_perf_fix-1.1.0.jar`, runs full ASM `CheckClassAdapter` bytecode verification across all transformed DMZCA/DMZ/DMZ Ultra classes, executes 100 unit assertions, and runs the reflection microbenchmark (`DmzcaPerfFixTests`).
+
+---
+
+## Related Dragon Mine Z Companion Mods
+
+| Mod | CurseForge | GitHub |
+|---|---|---|
+| **DMZCA Perf Fix** | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/dmzca-perf-fix) | [GitHub](https://github.com/FPGAMESBR/dmzca-perf-fix) |
+| **DMZ Ultra WorldGen Fix** | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/dmz-ultra-worldgen-fix) | [GitHub](https://github.com/FPGAMESBR/dmz-ultra-worldgen-fix) |
+| **DMZ Spellbooks Regen Fix** | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/dmz-spellbooks-regen-fix) | [GitHub](https://github.com/FPGAMESBR/dmz-spellbooks-regen-fix) |
+| **DMZ Apothic & Vanilla Scaling** | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/dmz-apothic-vanilla-scaling) | [GitHub](https://github.com/FPGAMESBR/dmz-apothic-vanilla-scaling) |
 
 ## License
 
