@@ -1,0 +1,45 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="dmzcapf"
+version="1.1.0"
+displayName="DMZCA Reflection & Render Performance Fix"
+authors="FPGAMESBR"
+description='''Eliminates village FPS/TPS lag caused by eager StatsData/CustomHair allocations on every rendered bone, uncached Java reflection, per-bone FormPartsLayer cache thrashing, unthrottled villager voxel hair subdivision, and Mojang/SRG reflection misses in DMZCA + DragonMineZ + DMZ Ultra on Forge 1.20.1.'''
+
+[[dependencies.dmzcapf]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dmzcapf]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dmzcapf]]
+    modId="dmzmcaunified"
+    mandatory=false
+    versionRange="[0.5,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.dmzcapf]]
+    modId="dragonminez"
+    mandatory=false
+    versionRange="[2.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.dmzcapf]]
+    modId="dmzultra"
+    mandatory=false
+    versionRange="[0.5,)"
+    ordering="AFTER"
+    side="BOTH"

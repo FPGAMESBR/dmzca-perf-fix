@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.dmzcapf.mixin",
+  "plugin": "com.dmzcapf.DmzcaPerfMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "DmzcaCommonReflectionMixin"
+  ],
+  "client": [
+    "DmzcaClientReflectionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

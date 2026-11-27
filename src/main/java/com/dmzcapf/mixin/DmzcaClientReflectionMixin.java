@@ -1,0 +1,70 @@
+package com.dmzcapf.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
+
+/**
+ * Generated marker mixin targeting DMZCA, DragonMineZ, and DMZ Ultra classes for ASM optimizations in
+ * {@link com.dmzcapf.DmzcaPerfMixinPlugin}.
+ */
+@Mixin(value = {}, targets = {
+    "com.hax.dmzmca.client.AntennaHeadBridge",
+    "com.hax.dmzmca.client.DmzHairCatalog",
+    "com.hax.dmzmca.client.EditorPreviewPose",
+    "com.hax.dmzmca.client.EnmaClientAvatarRestore",
+    "com.hax.dmzmca.client.EnmaClientWorldResetEvents",
+    "com.hax.dmzmca.client.EnmaHybridBodyScale",
+    "com.hax.dmzmca.client.EnmaNormalSkinPreviewGuard",
+    "com.hax.dmzmca.client.EnmaReincarnationClient",
+    "com.hax.dmzmca.client.EnmaRenderSwitch",
+    "com.hax.dmzmca.client.EnmaWardrobeFallback",
+    "com.hax.dmzmca.client.EnmaWardrobeLayer",
+    "com.hax.dmzmca.client.ExplicitHairOverride",
+    "com.hax.dmzmca.client.GlindTailGuard",
+    "com.hax.dmzmca.client.HairVisuals",
+    "com.hax.dmzmca.client.HybridHairAntennae",
+    "com.hax.dmzmca.client.HybridHeadContext",
+    "com.hax.dmzmca.client.HybridHeadTrace",
+    "com.hax.dmzmca.client.HybridMajinHeadFix",
+    "com.hax.dmzmca.client.HybridRenderDiagnostics",
+    "com.hax.dmzmca.client.KoVisualGuard",
+    "com.hax.dmzmca.client.McaDmzHairGallery",
+    "com.hax.dmzmca.client.McaDmzHairPresetUi",
+    "com.hax.dmzmca.client.McaEditorPreviewSync",
+    "com.hax.dmzmca.client.McaEditorVisualBridge",
+    "com.hax.dmzmca.client.McaExactColors",
+    "com.hax.dmzmca.client.McaGenesForgeTooltipEvents",
+    "com.hax.dmzmca.client.McaNativeEditorTabs",
+    "com.hax.dmzmca.client.NamekianAntenna062",
+    "com.hax.dmzmca.client.NamekianNativeAntennae064",
+    "com.hax.dmzmca.client.NativeBioTailAnimator",
+    "com.hax.dmzmca.client.NativeBioWingBoneSync",
+    "com.hax.dmzmca.client.NativeBioWingEligibility",
+    "com.hax.dmzmca.client.NativeBioWingGuard",
+    "com.hax.dmzmca.client.NativeHybridTailRig",
+    "com.hax.dmzmca.client.NativeTailMotion059",
+    "com.hax.dmzmca.client.NativeTailState",
+    "com.hax.dmzmca.client.NpcArmorMirror",
+    "com.hax.dmzmca.client.NpcFlightFix",
+    "com.hax.dmzmca.client.NpcFusionFaceBlend059",
+    "com.hax.dmzmca.client.NpcSwimFacing",
+    "com.hax.dmzmca.client.NpcWishConfirmClickBridge",
+    "com.hax.dmzmca.client.NpcWishOverlay",
+    "com.hax.dmzmca.client.OriginalBuuHeadRenderer",
+    "com.hax.dmzmca.client.OriginalRacePartsRenderer",
+    "com.hax.dmzmca.client.PlayerPotaraLeftEarring",
+    "com.hax.dmzmca.client.PotaraRenderDiagnostics",
+    "com.hax.dmzmca.client.TrainingCinematicAudio",
+    "com.hax.dmzmca.client.TrainingCinematicPose",
+    "com.hax.dmzmca.client.TrainingCinematicState",
+    "com.hax.dmzmca.sparring.SparringTurnBattleUi",
+    "com.dragonminez.client.render.DMZPlayerRenderer",
+    "com.dragonminez.client.render.DMZRenderHand",
+    "com.dragonminez.client.render.layer.DMZCustomArmorLayer",
+    "com.dragonminez.client.render.layer.DMZHairLayer",
+    "com.dragonminez.client.render.layer.DMZRacePartsLayer",
+    "com.dragonminez.client.render.layer.DMZSkinLayer",
+    "com.dragonminez.client.render.layer.DMZThirdPartyLayerForwarder",
+    "com.dmzultra.client.forms.FormPartsLayer"
+}, remap = false)
+public abstract class DmzcaClientReflectionMixin {
+}
